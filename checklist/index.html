@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Checklist de Mi portal · Zooeria</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:16px;background:#F5FAFB;color:#0C2D48}h1{font-size:22px}h2{font-size:18px;margin-top:28px}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #cfe3e7;padding:6px 8px;text-align:left;vertical-align:top}th{background:#E3F2F5}code{background:#E3F2F5;padding:0 4px;border-radius:4px;font-size:13px}.e{font-weight:700;padding:1px 6px;border-radius:6px;color:#fff;white-space:nowrap}.OK{background:#0B6B3A}.PARCIAL{background:#8A5A00}.FALTA{background:#B3261E}@media(prefers-color-scheme:dark){body{background:#0A1628;color:#E8F1F4}table{background:#10243A}th{background:#16324F}th,td{border-color:#2A4561}code{background:#16324F}.OK{background:#1E8E55}.PARCIAL{background:#B27700}.FALTA{background:#D9453B}}</style></head><body><h1>Checklist de Mi portal (tutor) · estado real al 13-dic-2026 (noche)</h1>
+<p>Autoría: Claude de Zooeria · Reglas: REGLAS-DE-DISENO.md (1-36).</p>
+<p>Cómo se probó: demo local con Playwright (<code>scripts/probar-portal.mjs</code>), 390, 1366 y 1920 px, claro y oscuro, con 0, 1, 2 y 3 mascotas. Última corrida: <b>todo en orden</b>. Capturas en <code>capturas/</code>.</p>
+<p>Leyenda: <b><span class="e OK">OK</span></b> probado con el guion automático o con captura de hoy · <b><span class="e PARCIAL">PARCIAL</span></b> funciona pero con un hueco dicho abajo · <b><span class="e FALTA">FALTA</span></b> no existe o no está comprobado.</p>
+<h2>Veredicto sin maquillaje</h2>
+<p>Mi portal está <b>cerrado en lo que se ve y se usa en la demo</b>. <b>No está cerrado en lo que necesita servidor</b>: los avisos automáticos (hoy son del lado del cliente), la validación de las preguntas por Especialista y la integración a <code>main</code>. Eso se dice abajo, no se esconde.</p>
+<h2>Qué hay y qué tan comprobado está</h2>
+<table>
+<tr><th>#</th><th>Punto</th><th>Estado</th><th>Evidencia / nota</th></tr>
+<tr><td>1</td><td>Barra inferior de 5 con S.O.S. al centro (Mi portal, Aliados, S.O.S., Registrar, Comunidad)</td><td><b><span class="e OK">OK</span></b></td><td>Guion: 5 pestañas en 3 tamaños, claro y oscuro</td></tr>
+<tr><td>2</td><td>Encabezado: solo 💡, 🔔, 💬 y ☰ (sin S.O.S. arriba)</td><td><b><span class="e OK">OK</span></b></td><td>Guion</td></tr>
+<tr><td>3</td><td>Mascotas arriba en tarjetas, edad y sexo, próxima vacuna (<code>💉 producto · en N días</code>)</td><td><b><span class="e OK">OK</span></b></td><td>Guion: sin textos cortados con «…»</td></tr>
+<tr><td>4</td><td>«Hoy toca»: una tarjeta, máx. 4 filas en celular y 3 en PC (vacuna vencida o próxima, comida pendiente con «Ya comió», pregunta del día, invitación a Registrar)</td><td><b><span class="e OK">OK</span></b></td><td>Guion: fila de vacuna vencida; estado «¡Todo al día por hoy!»</td></tr>
+<tr><td>5</td><td>Registrar: Comió, Premio, Paseo, Agua, Ánimo, Peso y nota, con «Deshacer»</td><td><b><span class="e OK">OK</span></b></td><td>Guarda en <code>alimentacion_registros</code> / <code>actividad_diaria</code>; migración <code>20261213050000</code></td></tr>
+<tr><td>6</td><td>«Conociendo a…»: preguntas de 3 en 3 por especie (cabra: hocico, orejas, cuernos, barba)</td><td><b><span class="e OK">OK</span></b></td><td>Guion con cabra; <code>probar-conoce.mjs</code> recorre las 335 especies y el PDF</td></tr>
+<tr><td>7</td><td>Una sola nota por sección en lugar de «opcional»</td><td><b><span class="e OK">OK</span></b></td><td>Textos revisados; los formularios de captura de datos conservan «(opcional)» solo para distinguir lo obligatorio</td></tr>
+<tr><td>8</td><td>PC sin scroll vertical y celular sin scroll horizontal</td><td><b><span class="e OK">OK</span></b></td><td>Guion a 390, 1366 y 1920</td></tr>
+<tr><td>9</td><td>Modo oscuro y claro con contraste AA</td><td><b><span class="e OK">OK</span></b></td><td>Guion en Mi portal, Registrar, Aliados, S.O.S. y Comunidad. <b>Excepción:</b> el pie «Mapa esquemático de ejemplo» no pasa AA; el mapa es de otro hilo y no se tocó</td></tr>
+<tr><td>10</td><td>Animaciones (cambio de pestaña, salto al registrar, barra) y «reducir movimiento»</td><td><b><span class="e OK">OK</span></b></td><td>Guion: con «reducir movimiento» 0 elementos animados</td></tr>
+<tr><td>11</td><td>Límite de 3 mascotas: «3 de 3» solo al llegar; la 4.ª no se ofrece</td><td><b><span class="e PARCIAL">PARCIAL</span></b></td><td>Probado con 2 y 3. <b>Hueco:</b> una transferencia recibida no revisa el límite</td></tr>
+<tr><td>12</td><td>Estados: vacío, 3 mascotas, vacuna vencida</td><td><b><span class="e OK">OK</span></b></td><td>Guion</td></tr>
+<tr><td>13</td><td>S.O.S.: veterinarios 24 h, mascota perdida, 911 al final</td><td><b><span class="e PARCIAL">PARCIAL</span></b></td><td>Funciona con lugares de ejemplo (rotulados). Con datos reales llega con el mapa y los aliados validados</td></tr>
+<tr><td>14</td><td>Comunidad: Muro / Adopta / Marketplace, se desliza como TikTok</td><td><b><span class="e OK">OK</span></b></td><td>Guion: deslizar, tocar pestaña, flechas en PC</td></tr>
+<tr><td>15</td><td>Guion automático de Mi portal</td><td><b><span class="e OK">OK</span></b></td><td><code>NODE_PATH=$(npm root -g) node scripts/probar-portal.mjs [URL]</code></td></tr>
+</table>
+<h2>Lo que falta de verdad</h2>
+<ul>
+<li><b><span class="e FALTA">FALTA</span> Avisos y notificaciones automáticos:</b> hoy son del lado del cliente (una pregunta al día, recordatorios de comida mientras la app está abierta, 4 avisos de ejemplo). La automatización real (reglas, cron en servidor, push, topes, horario de descanso) está diseñada en NOTIFICACIONES-COMO-FUNCIONAN.md y <b>no está construida</b>. Sin ella no hay prueba de estrés real de avisos.</li>
+<li><b><span class="e FALTA">FALTA</span> Validación de Especialista:</b> las preguntas extra por especie, «Ánimo» y cualquier recomendación de cuidado («báñalo cada semana») son clínicas. Hasta que él las valide no se publican como definitivas.</li>
+<li><b><span class="e FALTA">FALTA</span> Integración a <code>main</code>:</b> todo vive en el PR #17. Mientras no se fusione, la rama que Tecnología lee no lo tiene.</li>
+<li><b><span class="e FALTA">FALTA</span> La migración <code>actividad_diaria</code> contra el esquema completo y pgTAP:</b> se probó en una base de prueba con tablas de relleno y el inventario de RLS pasa en CI; falta correrla en la base real de Tecnología.</li>
+<li><b><span class="e FALTA">FALTA</span> Foto de la seña particular</b> y diagnóstico codificado (pendiente de Especialista).</li>
+<li><b><span class="e FALTA">FALTA</span> Aviso de privacidad de Zooeria:</b> no existe en el repo ni en el Drive (solo borradores de otra empresa). El texto del consentimiento actual es un borrador; el consentimiento aparte para estadísticas agregadas se conserva hasta que Administración o el abogado confirmen que el aviso lo cubre.</li>
+</ul>
+<h2>Para IA</h2>
+<ul>
+<li>Fuente de verdad visual: <code>apps/mobile/src/pantallas/MisMascotas.tsx</code>, <code>HoyToca.tsx</code>, <code>Registrar.tsx</code>, <code>InicioTarjetas.tsx</code>, <code>InicioExtras.tsx</code>, <code>ConociendoSheet.tsx</code>, <code>cabecera-acciones.tsx</code>, <code>barra.tsx</code>.</li>
+<li>Criterio de «cerrado» para este módulo: filas 1-15 en OK o PARCIAL con hueco dicho; el guion <code>scripts/probar-portal.mjs</code> debe seguir en «Todo en orden» tras cualquier cambio.</li>
+<li>La checklist se publica sola en la demo (<code>/checklist/</code>) con <code>scripts/publicar-demo.sh</code>.</li>
+</ul></body></html>
